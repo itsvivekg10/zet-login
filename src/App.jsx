@@ -1,15 +1,21 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import Header from './Components/Header'
 import './App.css'
-import Login from './Login'
+import HomePages from './Pages/HomePages'
+import { Router,Routes,Route } from 'react-router-dom'
+import CartPage from './Pages/CartPage'
+
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-<Login/>
+      <Header/>
+      <Routes>
+       <Route path="/" element={ <HomePages/>}/>
+       <Route path="/cart" element={<CartPage/>}/>
+      </Routes>
+
     </>
   )
 }
